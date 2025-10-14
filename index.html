@@ -1145,7 +1145,16 @@
                     <div id="playerCount" class="mt-8"
                         style="color: var(--color-text-secondary); font-size: var(--font-size-sm);"></div>
 
-                    <div class="form-group" style="margin-top: var(--space-8);">
+                    <div style="margin-top: var(--space-16); text-align: center;">
+                        <button class="btn btn--outline" onclick="loadDemoData()" style="background: var(--color-bg-3); color: var(--color-text); border-color: var(--color-success);">
+                            📊 Load Demo Tournament (8 Players)
+                        </button>
+                        <p style="margin-top: var(--space-8); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            Quick start with pre-filled tournament data and partial results
+                        </p>
+                    </div>
+
+                    <div class="form-group" style="margin-top: var(--space-16);">
                         <input type="text" id="playerSearch" class="form-control" placeholder="Search players..."
                             oninput="updatePlayersDisplay()">
                     </div>
@@ -1169,6 +1178,7 @@
                     <div class="flex gap-8 mb-8">
                         <button class="btn btn--primary" onclick="generateFixtures()">🎲 Generate Fixtures</button>
                         <button class="btn btn--secondary" onclick="startNewSeason()">🌱 Start New Season</button>
+                        <button class="btn btn--outline" onclick="loadDemoData()" style="background: var(--color-bg-3); color: var(--color-text); border-color: var(--color-success);">📊 Load Demo Tournament</button>
                         <button class="btn btn--outline" onclick="clearAllData()" id="resetBtn">🔄 Reset All
                             Data</button>
                     </div>
@@ -2002,6 +2012,104 @@
 
                 showMessage('fixture-success', 'All data has been reset successfully!');
             }
+        }
+
+        // Load Demo Tournament Data
+        function loadDemoData() {
+            if (players.length > 0 && !confirm('This will replace all current data with demo tournament data. Continue?')) {
+                return;
+            }
+
+            // Reset everything first
+            players = [];
+            fixtures = [];
+            nextId = 1;
+
+            // Add demo players
+            const demoPlayers = [
+                'Moses', 'Godsgift', 'Goodluck', 'David', 'Alex', 'Harvesto', 'Enigma', 'Chukwudi'
+            ];
+
+            demoPlayers.forEach(name => {
+                players.push({
+                    id: nextId++,
+                    name: name,
+                    mp: 0, w: 0, d: 0, l: 0,
+                    gf: 0, ga: 0, gd: 0, pts: 0
+                });
+            });
+
+            // Generate fixtures
+            generateFixturesForExistingPlayers();
+
+            // Pre-fill completed results based on your tournament data
+            const completedResults = [
+                // Week 1 results
+                { p1: 'Moses', p2: 'Chukwudi', s1: 6, s2: 2 },
+                { p1: 'Moses', p2: 'Enigma', s1: 2, s2: 2 },
+                { p1: 'Moses', p2: 'Harvesto', s1: 10, s2: 3 },
+                { p1: 'Godsgift', p2: 'Enigma', s1: 4, s2: 2 },
+                { p1: 'Godsgift', p2: 'Alex', s1: 4, s2: 12 },
+                { p1: 'Godsgift', p2: 'Goodluck', s1: 5, s2: 5 },
+                { p1: 'Goodluck', p2: 'Harvesto', s1: 8, s2: 0 },
+                { p1: 'Goodluck', p2: 'David', s1: 0, s2: 5 },
+                { p1: 'David', p2: 'Alex', s1: 4, s2: 6 },
+                { p1: 'David', p2: 'Chukwudi', s1: 6, s2: 2 },
+                { p1: 'Alex', p2: 'Enigma', s1: 7, s2: 1 },
+                { p1: 'Harvesto', p2: 'Chukwudi', s1: 3, s2: 4 },
+                
+                // Week 2 results
+                { p1: 'Moses', p2: 'Alex', s1: 9, s2: 4 },
+                { p1: 'Moses', p2: 'David', s1: 3, s2: 4 },
+                { p1: 'Moses', p2: 'Goodluck', s1: 3, s2: 3 },
+                { p1: 'Godsgift', p2: 'Chukwudi', s1: 0, s2: 1 },
+                { p1: 'Godsgift', p2: 'Harvesto', s1: 9, s2: 4 },
+                { p1: 'Godsgift', p2: 'David', s1: 2, s2: 10 },
+                { p1: 'Goodluck', p2: 'Enigma', s1: 10, s2: 2 },
+                { p1: 'Goodluck', p2: 'Alex', s1: 6, s2: 8 },
+                { p1: 'David', p2: 'Harvesto', s1: 9, s2: 5 },
+                { p1: 'Alex', p2: 'Chukwudi', s1: 3, s2: 2 },
+                { p1: 'Harvesto', p2: 'Enigma', s1: 5, s2: 2 },
+                { p1: 'Enigma', p2: 'Chukwudi', s1: 3, s2: 9 },
+                
+                // Week 3 partial results
+                { p1: 'Chukwudi', p2: 'Moses', s1: 6, s2: 1 }
+            ];
+
+            // Apply the completed results
+            completedResults.forEach(result => {
+                const p1 = players.find(p => p.name === result.p1);
+                const p2 = players.find(p => p.name === result.p2);
+                
+                if (p1 && p2) {
+                    const fixture = fixtures.find(f => 
+                        (f.player1 === p1.id && f.player2 === p2.id) ||
+                        (f.player1 === p2.id && f.player2 === p1.id)
+                    );
+                    
+                    if (fixture) {
+                        if (fixture.player1 === p1.id) {
+                            fixture.score1 = result.s1;
+                            fixture.score2 = result.s2;
+                        } else {
+                            fixture.score1 = result.s2;
+                            fixture.score2 = result.s1;
+                        }
+                        fixture.completed = true;
+                    }
+                }
+            });
+
+            // Recalculate all statistics
+            recalculateStandings();
+
+            // Update all displays
+            updatePlayersDisplay();
+            updateFixturesDisplay();
+            updateResultsDisplay();
+            updateLeagueTable();
+
+            showMessage('fixture-success', 'Demo tournament data loaded successfully! Tournament is in progress with partial results.');
         }
 
         // Week Collapsible Functionality
