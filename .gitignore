@@ -18,6 +18,9 @@ Desktop.ini
 *.swp
 *.swo
 
+# Kiro IDE files
+.kiro/
+
 # Logs
 *.log
 npm-debug.log*
