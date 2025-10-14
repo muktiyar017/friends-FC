@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family and Friends FC Games</title>
+    <style>
+        /* Perplexity Design System */
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* RGB versions for opacity control */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+
+            /* Background color tokens (Light Mode) */
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            /* Light blue */
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            /* Light yellow */
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            /* Light green */
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            /* Light red */
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            /* Light purple */
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            /* Light orange */
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            /* Light pink */
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+            /* Light cyan */
+
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+            /* Common style patterns */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+            --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+            /* RGB versions for opacity control */
+            --color-success-rgb: 33, 128, 141;
+            --color-error-rgb: 192, 21, 47;
+            --color-warning-rgb: 168, 75, 47;
+            --color-info-rgb: 98, 108, 113;
+
+            /* Typography */
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+                BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+                Monaco, Consolas, monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+
+            /* Spacing */
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+                0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+                0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* Layout */
+            --container-sm: 640px;
+            --container-md: 768px;
+            --container-lg: 1024px;
+            --container-xl: 1280px;
+        }
+
+        /* Dark mode colors */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                /* RGB versions for opacity control (Dark Mode) */
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+
+                /* Background color tokens (Dark Mode) */
+                --color-bg-1: rgba(29, 78, 216, 0.15);
+                /* Dark blue */
+                --color-bg-2: rgba(180, 83, 9, 0.15);
+                /* Dark yellow */
+                --color-bg-3: rgba(21, 128, 61, 0.15);
+                /* Dark green */
+                --color-bg-4: rgba(185, 28, 28, 0.15);
+                /* Dark red */
+                --color-bg-5: rgba(107, 33, 168, 0.15);
+                /* Dark purple */
+                --color-bg-6: rgba(194, 65, 12, 0.15);
+                /* Dark orange */
+                --color-bg-7: rgba(190, 24, 93, 0.15);
+                /* Dark pink */
+                --color-bg-8: rgba(8, 145, 178, 0.15);
+                /* Dark cyan */
+
+                /* Semantic Color Tokens (Dark Mode) */
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-primary-active: var(--color-teal-800);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+                --color-info: var(--color-gray-300);
+                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+                --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+                --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+                /* Common style patterns - updated for dark mode */
+                --focus-ring: 0 0 0 3px var(--color-focus-ring);
+                --focus-outline: 2px solid var(--color-primary);
+                --status-bg-opacity: 0.15;
+                --status-border-opacity: 0.25;
+                --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+                /* RGB versions for dark mode */
+                --color-success-rgb: var(--color-teal-300-rgb);
+                --color-error-rgb: var(--color-red-400-rgb);
+                --color-warning-rgb: var(--color-orange-400-rgb);
+                --color-info-rgb: var(--color-gray-300-rgb);
+            }
+        }
+
+        /* Data attribute for manual theme switching */
+        [data-color-scheme="dark"] {
+            /* RGB versions for opacity control (dark mode) */
+            --color-gray-400-rgb: 119, 124, 124;
+            --color-teal-300-rgb: 50, 184, 198;
+            --color-gray-300-rgb: 167, 169, 169;
+            --color-gray-200-rgb: 245, 245, 245;
+
+            /* Colorful background palette - Dark Mode */
+            --color-bg-1: rgba(29, 78, 216, 0.15);
+            /* Dark blue */
+            --color-bg-2: rgba(180, 83, 9, 0.15);
+            /* Dark yellow */
+            --color-bg-3: rgba(21, 128, 61, 0.15);
+            /* Dark green */
+            --color-bg-4: rgba(185, 28, 28, 0.15);
+            /* Dark red */
+            --color-bg-5: rgba(107, 33, 168, 0.15);
+            /* Dark purple */
+            --color-bg-6: rgba(194, 65, 12, 0.15);
+            /* Dark orange */
+            --color-bg-7: rgba(190, 24, 93, 0.15);
+            /* Dark pink */
+            --color-bg-8: rgba(8, 145, 178, 0.15);
+            /* Dark cyan */
+
+            /* Semantic Color Tokens (Dark Mode) */
+            --color-background: var(--color-charcoal-700);
+            --color-surface: var(--color-charcoal-800);
+            --color-text: var(--color-gray-200);
+            --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+            --color-primary: var(--color-teal-300);
+            --color-primary-hover: var(--color-teal-400);
+            --color-primary-active: var(--color-teal-800);
+            --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+            --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+            --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-error: var(--color-red-400);
+            --color-success: var(--color-teal-300);
+            --color-warning: var(--color-orange-400);
+            --color-info: var(--color-gray-300);
+            --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+            --color-btn-primary-text: var(--color-slate-900);
+            --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+            --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+            --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+            --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+            /* Common style patterns - updated for dark mode */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+            --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+            /* RGB versions for dark mode */
+            --color-success-rgb: var(--color-teal-300-rgb);
+            --color-error-rgb: var(--color-red-400-rgb);
+            --color-warning-rgb: var(--color-orange-400-rgb);
+            --color-info-rgb: var(--color-gray-300-rgb);
+        }
+
+        [data-color-scheme="light"] {
+            /* RGB versions for opacity control (light mode) */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+            /* RGB versions for light mode */
+            --color-success-rgb: var(--color-teal-500-rgb);
+            --color-error-rgb: var(--color-red-500-rgb);
+            --color-warning-rgb: var(--color-orange-500-rgb);
+            --color-info-rgb: var(--color-slate-500-rgb);
+        }
+
+        /* Base styles */
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin: 0;
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-tight);
+            color: var(--color-text);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h1 {
+            font-size: var(--font-size-4xl);
+        }
+
+        h2 {
+            font-size: var(--font-size-3xl);
+        }
+
+        h3 {
+            font-size: var(--font-size-2xl);
+        }
+
+        h4 {
+            font-size: var(--font-size-xl);
+        }
+
+        h5 {
+            font-size: var(--font-size-lg);
+        }
+
+        h6 {
+            font-size: var(--font-size-md);
+        }
+
+        p {
+            margin: 0 0 var(--space-16) 0;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-standard);
+        }
+
+        a:hover {
+            color: var(--color-primary-hover);
+        }
+
+        code,
+        pre {
+            font-family: var(--font-family-mono);
+            font-size: calc(var(--font-size-base) * 0.95);
+            background-color: var(--color-secondary);
+            border-radius: var(--radius-sm);
+        }
+
+        code {
+            padding: var(--space-1) var(--space-4);
+        }
+
+        pre {
+            padding: var(--space-16);
+            margin: var(--space-16) 0;
+            overflow: auto;
+            border: 1px solid var(--color-border);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            border: none;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn--primary:active {
+            background: var(--color-primary-active);
+        }
+
+        .btn--secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn--secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn--secondary:active {
+            background: var(--color-secondary-active);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--color-secondary);
+        }
+
+        .btn--sm {
+            padding: var(--space-4) var(--space-12);
+            font-size: var(--font-size-sm);
+            border-radius: var(--radius-sm);
+        }
+
+        .btn--lg {
+            padding: var(--space-10) var(--space-20);
+            font-size: var(--font-size-lg);
+            border-radius: var(--radius-md);
+        }
+
+        .btn--full-width {
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Form elements */
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: var(--space-8) var(--space-12);
+            font-size: var(--font-size-md);
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: border-color var(--duration-fast) var(--ease-standard),
+                box-shadow var(--duration-fast) var(--ease-standard);
+        }
+
+        textarea.form-control {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+        }
+
+        select.form-control {
+            padding: var(--space-8) var(--space-12);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: var(--select-caret-light);
+            background-repeat: no-repeat;
+            background-position: right var(--space-12) center;
+            background-size: 16px;
+            padding-right: var(--space-32);
+        }
+
+        /* Add a dark mode specific caret */
+        @media (prefers-color-scheme: dark) {
+            select.form-control {
+                background-image: var(--select-caret-dark);
+            }
+        }
+
+        /* Also handle data-color-scheme */
+        [data-color-scheme="dark"] select.form-control {
+            background-image: var(--select-caret-dark);
+        }
+
+        [data-color-scheme="light"] select.form-control {
+            background-image: var(--select-caret-light);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            outline: var(--focus-outline);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        /* Card component */
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: box-shadow var(--duration-normal) var(--ease-standard);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card__body {
+            padding: var(--space-16);
+        }
+
+        .card__header,
+        .card__footer {
+            padding: var(--space-16);
+            border-bottom: 1px solid var(--color-card-border-inner);
+        }
+
+        /* Status indicators - simplified with CSS variables */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-6) var(--space-12);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+        }
+
+        .status--success {
+            background-color: rgba(var(--color-success-rgb, 33, 128, 141),
+                    var(--status-bg-opacity));
+            color: var(--color-success);
+            border: 1px solid rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+        }
+
+        .status--error {
+            background-color: rgba(var(--color-error-rgb, 192, 21, 47),
+                    var(--status-bg-opacity));
+            color: var(--color-error);
+            border: 1px solid rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+        }
+
+        .status--warning {
+            background-color: rgba(var(--color-warning-rgb, 168, 75, 47),
+                    var(--status-bg-opacity));
+            color: var(--color-warning);
+            border: 1px solid rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+        }
+
+        .status--info {
+            background-color: rgba(var(--color-info-rgb, 98, 108, 113),
+                    var(--status-bg-opacity));
+            color: var(--color-info);
+            border: 1px solid rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+        }
+
+        /* Container layout */
+        .container {
+            width: 100%;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: var(--space-16);
+            padding-left: var(--space-16);
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                max-width: var(--container-sm);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: var(--container-md);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: var(--container-lg);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: var(--container-xl);
+            }
+        }
+
+        /* Utility classes */
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-4 {
+            gap: var(--space-4);
+        }
+
+        .gap-8 {
+            gap: var(--space-8);
+        }
+
+        .gap-16 {
+            gap: var(--space-16);
+        }
+
+        .m-0 {
+            margin: 0;
+        }
+
+        .mt-8 {
+            margin-top: var(--space-8);
+        }
+
+        .mb-8 {
+            margin-bottom: var(--space-8);
+        }
+
+        .mx-8 {
+            margin-left: var(--space-8);
+            margin-right: var(--space-8);
+        }
+
+        .my-8 {
+            margin-top: var(--space-8);
+            margin-bottom: var(--space-8);
+        }
+
+        .p-0 {
+            padding: 0;
+        }
+
+        .py-8 {
+            padding-top: var(--space-8);
+            padding-bottom: var(--space-8);
+        }
+
+        .px-8 {
+            padding-left: var(--space-8);
+            padding-right: var(--space-8);
+        }
+
+        .py-16 {
+            padding-top: var(--space-16);
+            padding-bottom: var(--space-16);
+        }
+
+        .px-16 {
+            padding-left: var(--space-16);
+            padding-right: var(--space-16);
+        }
+
+        .block {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        :focus-visible {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+
+        /* Dark mode specifics */
+        [data-color-scheme="dark"] .btn--outline {
+            border: 1px solid var(--color-border-secondary);
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        /* END PERPLEXITY DESIGN SYSTEM */
+
+        /* Custom Football League Styles */
+        .app-header {
+            background: linear-gradient(135deg, var(--color-bg-6), var(--color-bg-3));
+            color: var(--color-text);
+            text-align: center;
+            padding: var(--space-24) var(--space-16);
+            margin-bottom: var(--space-32);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .app-header h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: var(--space-8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-header p {
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Week Section Styles */
+        .week-section {
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .week-section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .week-header {
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .week-header:hover {
+            background: var(--color-bg-7) !important;
+        }
+
+        .week-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: var(--space-8);
+        }
+
+        .week-progress-bar {
+            height: 100%;
+            background: var(--color-success);
+            transition: width var(--duration-normal) var(--ease-standard);
+        }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-24);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: var(--space-12) var(--space-20);
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+            transition: all var(--duration-normal) var(--ease-standard);
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--color-text);
+            background-color: var(--color-secondary);
+        }
+
+        .nav-tab.active {
+            color: var(--color-warning);
+            border-bottom-color: var(--color-warning);
+            background-color: var(--color-bg-6);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .league-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .league-table th {
+            background: var(--color-warning);
+            color: white;
+            padding: var(--space-12);
+            text-align: left;
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--font-size-sm);
+        }
+
+        .league-table th:first-child {
+            text-align: center;
+            width: 40px;
+        }
+
+        .league-table th:nth-child(2) {
+            width: 50px;
+            text-align: center;
+        }
+
+        .league-table td {
+            padding: var(--space-12);
+            border-bottom: 1px solid var(--color-border);
+            font-size: var(--font-size-sm);
+        }
+
+        .league-table tr:hover {
+            background-color: var(--color-bg-6);
+        }
+
+        .league-table .position {
+            text-align: center;
+            font-weight: var(--font-weight-bold);
+            color: #FF8C00;
+        }
+
+        .league-table .number {
+            text-align: center;
+        }
+
+        .league-table .player-name {
+            font-weight: var(--font-weight-medium);
+        }
+
+        .top-3 {
+            background-color: var(--color-bg-3) !important;
+        }
+
+        .player-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-12);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .player-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .remove-player {
+            background: var(--color-error);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--font-size-xs);
+            cursor: pointer;
+            transition: background var(--duration-fast) var(--ease-standard);
+        }
+
+        .remove-player:hover {
+            background: #c41e3a;
+        }
+
+        .fixtures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-16);
+        }
+
+        .fixture-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .fixture-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .fixture-card.completed {
+            border-color: var(--color-success);
+            background-color: var(--color-bg-3);
+        }
+
+        .fixture-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .vs-text {
+            font-weight: var(--font-weight-bold);
+            color: var(--color-warning);
+            font-size: var(--font-size-lg);
+        }
+
+        .score-inputs {
+            display: flex;
+            gap: var(--space-8);
+            align-items: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .score-input {
+            width: 60px;
+            text-align: center;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .success-message {
+            background: var(--color-bg-3);
+            color: #32CD32;
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            text-align: center;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .error-message {
+            background: var(--color-bg-4);
+            color: var(--color-error);
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            text-align: center;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .stat-card {
+            background: var(--color-surface);
+            padding: var(--space-16);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-warning);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+            margin-top: var(--space-4);
+        }
+
+        .reset-section {
+            margin-top: var(--space-32);
+            padding-top: var(--space-24);
+            border-top: 1px solid var(--color-border);
+        }
+
+        @media (max-width: 768px) {
+            .league-table {
+                font-size: var(--font-size-xs);
+            }
+
+            .league-table th,
+            .league-table td {
+                padding: var(--space-8);
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                scrollbar-width: thin;
+            }
+
+            .fixtures-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-header">
+        <h1>⚽ Family and Friends FC Games</h1>
+        <p>League Management System - Register players, generate weekly fixtures &amp; track standings!</p>
+    </div>
+
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('players')" id="tab-players">👥 Players</button>
+            <button class="nav-tab" onclick="switchTab('fixtures')" id="tab-fixtures">📅 Fixtures</button>
+            <button class="nav-tab" onclick="switchTab('results')" id="tab-results">⚽ Results</button>
+            <button class="nav-tab" onclick="switchTab('table')" id="tab-table">🏆 League Table</button>
+        </nav>
+
+        <!-- Players Tab -->
+        <div id="players" class="tab-content active">
+            <div class="card">
+                <div class="card__header">
+                    <h3>Player Registration</h3>
+                    <p class="m-0">Add players to your league roster</p>
+                </div>
+                <div class="card__body">
+                    <div id="player-success" class="success-message hidden"></div>
+                    <div id="player-error" class="error-message hidden"></div>
+
+                    <div class="flex gap-8">
+                        <input type="text" id="playerName" class="form-control" placeholder="Enter player name"
+                            style="flex: 1;" onkeypress="if(event.key==='Enter') addPlayer()">
+                        <button class="btn btn--primary" onclick="addPlayer()">Add Player</button>
+                    </div>
+
+                    <div id="playerCount" class="mt-8"
+                        style="color: var(--color-text-secondary); font-size: var(--font-size-sm);"></div>
+
+                    <div class="form-group" style="margin-top: var(--space-8);">
+                        <input type="text" id="playerSearch" class="form-control" placeholder="Search players..."
+                            oninput="updatePlayersDisplay()">
+                    </div>
+
+                    <div id="playersList" class="player-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixtures Tab -->
+        <div id="fixtures" class="tab-content">
+            <div class="card">
+                <div class="card__header">
+                    <h3>Fixture Generation</h3>
+                    <p class="m-0">Generate round-robin tournament fixtures</p>
+                </div>
+                <div class="card__body">
+                    <div id="fixture-success" class="success-message hidden"></div>
+                    <div id="fixture-error" class="error-message hidden"></div>
+
+                    <div class="flex gap-8 mb-8">
+                        <button class="btn btn--primary" onclick="generateFixtures()">🎲 Generate Fixtures</button>
+                        <button class="btn btn--secondary" onclick="startNewSeason()">🌱 Start New Season</button>
+                        <button class="btn btn--outline" onclick="clearAllData()" id="resetBtn">🔄 Reset All
+                            Data</button>
+                    </div>
+
+                    <div id="fixturesDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div id="results" class="tab-content">
+            <div class="card">
+                <div class="card__header">
+                    <h3>Match Results</h3>
+                    <p class="m-0">Enter scores for completed matches</p>
+                </div>
+                <div class="card__body">
+                    <div id="result-success" class="success-message hidden"></div>
+                    <div id="result-error" class="error-message hidden"></div>
+
+                    <div id="resultsDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- League Table Tab -->
+        <div id="table" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalPlayers">0</span>
+                    <div class="stat-label">Total Players</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalMatches">0</span>
+                    <div class="stat-label">Matches Played</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalGoals">0</span>
+                    <div class="stat-label">Total Goals</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completionRate">0%</span>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__header">
+                    <h3>🏆 Current League Standings</h3>
+                    <p class="m-0">Live updated table with all statistics</p>
+                </div>
+                <div class="card__body">
+                    <div class="flex justify-between mb-8">
+                        <button class="btn btn--secondary" onclick="exportCSV()">⬇️ Export Table (CSV)</button>
+                        <div class="status status--info">Shortcuts: N (Add), G (Fixtures), E (Export), R (New Season)
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="league-table">
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>#</th>
+                                    <th>MP</th>
+                                    <th>W</th>
+                                    <th>D</th>
+                                    <th>L</th>
+                                    <th>GF</th>
+                                    <th>GA</th>
+                                    <th>GD</th>
+                                    <th>Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leagueTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Data Storage
+        let players = [];
+        let fixtures = [];
+        let nextId = 1;
+        let weeklyFixtures = []; // Organized by weeks
+
+        // Initialize with test data
+        function initializeTestData() {
+            players = [
+                { id: 1, name: "David", mp: 6, w: 5, d: 0, l: 1, gf: 38, ga: 18, gd: 20, pts: 15 },
+                { id: 2, name: "Alex", mp: 6, w: 5, d: 0, l: 1, gf: 40, ga: 26, gd: 14, pts: 15 },
+                { id: 3, name: "Moses", mp: 6, w: 3, d: 2, l: 1, gf: 33, ga: 19, gd: 14, pts: 11 },
+                { id: 4, name: "Chukwudi", mp: 6, w: 3, d: 0, l: 3, gf: 20, ga: 21, gd: -1, pts: 9 },
+                { id: 5, name: "Goodluck", mp: 6, w: 2, d: 2, l: 2, gf: 32, ga: 18, gd: 14, pts: 8 },
+                { id: 6, name: "Godsgift", mp: 6, w: 2, d: 1, l: 3, gf: 24, ga: 34, gd: -10, pts: 7 },
+                { id: 7, name: "Harvesto", mp: 6, w: 1, d: 0, l: 5, gf: 20, ga: 42, gd: -22, pts: 3 },
+                { id: 8, name: "Enigma", mp: 6, w: 0, d: 1, l: 5, gf: 12, ga: 37, gd: -25, pts: 1 }
+            ];
+            nextId = 9;
+
+            // Generate fixtures for existing players
+            generateFixturesForExistingPlayers();
+
+            // Update displays
+            updatePlayersDisplay();
+            updateLeagueTable();
+            updateFixturesDisplay();
+            updateResultsDisplay();
+        }
+
+        function generateFixturesForExistingPlayers() {
+            fixtures = [];
+            let fixtureId = 1;
+
+            // Create all double round-robin matchups
+            for (let i = 0; i < players.length; i++) {
+                for (let j = 0; j < players.length; j++) {
+                    // Skip when a player would play against themselves
+                    if (i !== j) {
+                        fixtures.push({
+                            id: fixtureId++,
+                            player1: players[i].id, // Home player
+                            player2: players[j].id, // Away player
+                            week: 1, // Default week assignment
+                            score1: null,
+                            score2: null,
+                            completed: false
+                        });
+                    }
+                }
+            }
+
+            // Organize fixtures into weeks with intelligent scheduling
+            organizeFixturesIntoWeeks();
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Player Management
+        function addPlayer() {
+            const nameInput = document.getElementById('playerName');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                showMessage('player-error', 'Please enter a player name');
+                return;
+            }
+
+            if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+                showMessage('player-error', 'Player already exists');
+                return;
+            }
+
+            const newPlayer = {
+                id: nextId++,
+                name: name,
+                mp: 0, w: 0, d: 0, l: 0,
+                gf: 0, ga: 0, gd: 0, pts: 0
+            };
+
+            players.push(newPlayer);
+            nameInput.value = '';
+
+            updatePlayersDisplay();
+            updateLeagueTable();
+            showMessage('player-success', `Player "${name}" added successfully!`);
+        }
+
+        function removePlayer(id) {
+            if (confirm('Are you sure you want to remove this player? All related fixtures will be deleted.')) {
+                players = players.filter(p => p.id !== id);
+
+                // Remove related fixtures
+                fixtures = fixtures.filter(f => f.player1 !== id && f.player2 !== id);
+
+                // Recalculate standings from remaining fixtures
+                recalculateStandings();
+
+                updatePlayersDisplay();
+                updateLeagueTable();
+                updateFixturesDisplay();
+                updateResultsDisplay();
+                showMessage('player-success', 'Player removed successfully!');
+            }
+        }
+
+        function updatePlayersDisplay() {
+            const playersList = document.getElementById('playersList');
+            const playerCount = document.getElementById('playerCount');
+            const searchEl = document.getElementById('playerSearch');
+            const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+            playerCount.textContent = `${players.length} player(s) registered. Minimum 3 required for fixtures.`;
+
+            if (players.length === 0) {
+                playersList.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); margin: var(--space-16) 0;">No players registered yet</p>';
+                return;
+            }
+
+            const filtered = players.filter(p => p.name.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                playersList.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); margin: var(--space-16) 0;">No players match your search</p>';
+                return;
+            }
+
+            playersList.innerHTML = filtered.map(player => `
+                <div class="player-item">
+                    <span class="player-name">${player.name}</span>
+                    <button class="remove-player" onclick="removePlayer(${player.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        // Advanced Fixture Generation with Weekly Organization - Double Round Robin
+        function generateFixtures() {
+            if (players.length < 3) {
+                showMessage('fixture-error', 'At least 3 players required to generate fixtures');
+                return;
+            }
+
+            if (fixtures.length > 0) {
+                if (!confirm('This will regenerate all fixtures and reset all scores. Continue?')) {
+                    return;
+                }
+                // Reset all player stats
+                players.forEach(player => {
+                    player.mp = 0; player.w = 0; player.d = 0; player.l = 0;
+                    player.gf = 0; player.ga = 0; player.gd = 0; player.pts = 0;
+                });
+            }
+
+            fixtures = [];
+            weeklyFixtures = [];
+            let fixtureId = 1;
+
+            // Generate all double round-robin fixtures (each player plays every other player twice)
+            for (let i = 0; i < players.length; i++) {
+                for (let j = 0; j < players.length; j++) {
+                    // Skip when a player would play against themselves
+                    if (i !== j) {
+                        fixtures.push({
+                            id: fixtureId++,
+                            player1: players[i].id, // Home player
+                            player2: players[j].id, // Away player
+                            week: 1,
+                            score1: null,
+                            score2: null,
+                            completed: false
+                        });
+                    }
+                }
+            }
+
+            // Organize fixtures into weeks with intelligent scheduling
+            organizeFixturesIntoWeeks();
+
+            updateFixturesDisplay();
+            updateResultsDisplay();
+            updateLeagueTable();
+
+            const totalWeeks = Math.max(...fixtures.map(f => f.week));
+            const avgMatchesPerWeek = Math.round(fixtures.length / totalWeeks);
+            showMessage('fixture-success', `Generated ${fixtures.length} double round-robin fixtures across ${totalWeeks} weeks (avg ${avgMatchesPerWeek} matches/week)!`);
+        }
+
+        // Maximum Capacity Weekly Fixture Scheduling Algorithm for Double Round-Robin
+        function organizeFixturesIntoWeeks() {
+            const maxMatchesPerWeek = 3; // Keep the 3-match limit per player per week
+            const playerCount = players.length;
+
+            // Calculate theoretical maximum games per week
+            // With n players, max 3 matches each, theoretical max = (n * 3) / 2
+            const theoreticalMaxGamesPerWeek = Math.floor((playerCount * maxMatchesPerWeek) / 2);
+
+            // Reset week assignments
+            fixtures.forEach(f => f.week = 0);
+
+            let currentWeek = 1;
+            let unassignedFixtures = [...fixtures];
+
+            while (unassignedFixtures.length > 0) {
+                const weekFixtures = [];
+                const playerMatchCount = {};
+
+                // Initialize player match count for this week
+                players.forEach(p => playerMatchCount[p.id] = 0);
+
+                // Aggressive scheduling: keep trying until we can't add any more games to this week
+                let canAddMore = true;
+                let attempts = 0;
+
+                while (canAddMore && unassignedFixtures.length > 0 && attempts < 50) {
+                    canAddMore = false;
+                    attempts++;
+
+                    // Sort fixtures to prioritize optimal scheduling
+                    unassignedFixtures.sort((a, b) => {
+                        // Priority 1: Players with fewer matches this week
+                        const aMinLoad = Math.min(playerMatchCount[a.player1] || 0, playerMatchCount[a.player2] || 0);
+                        const bMinLoad = Math.min(playerMatchCount[b.player1] || 0, playerMatchCount[b.player2] || 0);
+
+                        if (aMinLoad !== bMinLoad) {
+                            return aMinLoad - bMinLoad;
+                        }
+
+                        // Priority 2: Total combined load for both players
+                        const aTotalLoad = (playerMatchCount[a.player1] || 0) + (playerMatchCount[a.player2] || 0);
+                        const bTotalLoad = (playerMatchCount[b.player1] || 0) + (playerMatchCount[b.player2] || 0);
+
+                        return aTotalLoad - bTotalLoad;
+                    });
+
+                    // Try to assign fixtures, being aggressive about filling the week
+                    for (let i = 0; i < unassignedFixtures.length; i++) {
+                        const fixture = unassignedFixtures[i];
+                        const p1Count = playerMatchCount[fixture.player1] || 0;
+                        const p2Count = playerMatchCount[fixture.player2] || 0;
+
+                        // Check if both players can play another match this week
+                        if (p1Count < maxMatchesPerWeek && p2Count < maxMatchesPerWeek) {
+                            // Assign this fixture to current week
+                            fixture.week = currentWeek;
+                            weekFixtures.push(fixture);
+
+                            // Update player match counts
+                            playerMatchCount[fixture.player1] = p1Count + 1;
+                            playerMatchCount[fixture.player2] = p2Count + 1;
+
+                            // Remove from unassigned
+                            unassignedFixtures.splice(i, 1);
+                            canAddMore = true;
+
+                            // Break and restart the loop with updated sorting
+                            break;
+                        }
+                    }
+                }
+
+                // Log week completion for debugging (can be removed in production)
+                if (weekFixtures.length > 0) {
+                    console.log(`Week ${currentWeek}: ${weekFixtures.length} games scheduled (target: ~${Math.min(theoreticalMaxGamesPerWeek, unassignedFixtures.length + weekFixtures.length)})`);
+                }
+
+                // Move to next week
+                currentWeek++;
+
+                // Safety check to prevent infinite loops
+                if (currentWeek > 20) break;
+            }
+
+            // Create weekly organization for display
+            weeklyFixtures = [];
+            const totalWeeks = Math.max(...fixtures.map(f => f.week));
+
+            for (let week = 1; week <= totalWeeks; week++) {
+                const weekMatches = fixtures.filter(f => f.week === week);
+                weeklyFixtures.push({
+                    week: week,
+                    fixtures: weekMatches,
+                    completed: weekMatches.every(f => f.completed),
+                    totalMatches: weekMatches.length,
+                    completedMatches: weekMatches.filter(f => f.completed).length
+                });
+            }
+        }
+
+        function updateFixturesDisplay() {
+            const display = document.getElementById('fixturesDisplay');
+
+            if (fixtures.length === 0) {
+                display.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); margin: var(--space-16) 0;">No fixtures generated yet</p>';
+                return;
+            }
+
+            const completedFixtures = fixtures.filter(f => f.completed).length;
+            const totalWeeks = weeklyFixtures.length;
+
+            display.innerHTML = `
+                <div class="mb-8">
+                    <h4>Family and Friends FC - Double Round-Robin Tournament</h4>
+                    <p>Total Fixtures: <strong>${fixtures.length}</strong> across <strong>${totalWeeks}</strong> weeks | 
+                    Completed: <strong>${completedFixtures}</strong> | 
+                    Remaining: <strong>${fixtures.length - completedFixtures}</strong></p>
+                    <div style="margin-top: var(--space-12); padding: var(--space-12); background: var(--color-bg-6); border-radius: var(--radius-base);">
+                        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            📋 <strong>Double Round-Robin:</strong> Each player plays every other player twice (home & away). Maximum 3 matches per player per week. 
+                            Optimized scheduling for efficient tournament completion (8 players = 56 fixtures in ~5 weeks).
+                        </p>
+                    </div>
+                </div>
+                
+                ${weeklyFixtures.map(weekData => `
+                    <div class="week-section" style="margin-bottom: var(--space-24); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;">
+                        <div class="week-header" style="background: var(--color-bg-6); padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-border);" onclick="toggleWeek(${weekData.week})">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="margin: 0; color: var(--color-text);">Week ${weekData.week}</h4>
+                                    <p style="margin: var(--space-4) 0 0 0; color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                                        ${weekData.completedMatches}/${weekData.totalMatches} matches completed
+                                        ${weekData.completed ? '<span style="color: var(--color-success); font-weight: var(--font-weight-bold);"> ✓ Complete</span>' : ''}
+                                    </p>
+                                </div>
+                                <span id="week-toggle-${weekData.week}" style="font-size: var(--font-size-lg); color: var(--color-text-secondary); transition: transform var(--duration-fast) var(--ease-standard);">▼</span>
+                            </div>
+                            <div class="week-progress">
+                                <div class="week-progress-bar" style="width: ${weekData.totalMatches > 0 ? (weekData.completedMatches / weekData.totalMatches * 100) : 0}%;"></div>
+                            </div>
+                        </div>
+                        <div id="week-content-${weekData.week}" style="padding: var(--space-16);">
+                            <div class="fixtures-grid">
+                                ${weekData.fixtures.map(fixture => {
+                const player1 = players.find(p => p.id === fixture.player1);
+                const player2 = players.find(p => p.id === fixture.player2);
+
+                return `
+                                        <div class="fixture-card ${fixture.completed ? 'completed' : ''}" id="fixture_card_${fixture.id}">
+                                            <div class="fixture-header">
+                                                <span><strong>${player1.name}</strong> <small style="color: var(--color-text-secondary);">(Home)</small></span>
+                                                <span class="vs-text">VS</span>
+                                                <span><strong>${player2.name}</strong> <small style="color: var(--color-text-secondary);">(Away)</small></span>
+                                            </div>
+                                            ${fixture.completed ? (
+                        fixture.editing ? `
+                                                    <div class="score-inputs">
+                                                        <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" id="edit_score1_${fixture.id}" value="${fixture.score1}">
+                                                        <span class="vs-text">-</span>
+                                                        <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" id="edit_score2_${fixture.id}" value="${fixture.score2}">
+                                                    </div>
+                                                    <div class="flex gap-8">
+                                                        <button class="btn btn--primary btn--full-width" onclick="saveEditResult(${fixture.id})">Save</button>
+                                                        <button class="btn btn--outline btn--full-width" onclick="cancelEditResult(${fixture.id})">Cancel</button>
+                                                    </div>
+                                                ` : `
+                                                    <div style="text-align: center; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-success);">
+                                                        ${fixture.score1} - ${fixture.score2}
+                                                    </div>
+                                                    <button class="btn btn--outline btn--full-width mt-8" onclick="startEditResult(${fixture.id})">Edit Result</button>
+                                                `
+                    ) : `
+                                                <div class="score-inputs">
+                                                    <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" id="score1_${fixture.id}" placeholder="0">
+                                                    <span class="vs-text">-</span>
+                                                    <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" id="score2_${fixture.id}" placeholder="0">
+                                                </div>
+                                                <button class="btn btn--primary btn--full-width" onclick="submitResult(${fixture.id})">Submit Result</button>
+                                            `}
+                                        </div>
+                                    `;
+            }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        // Results Management with Weekly Organization
+        function updateResultsDisplay() {
+            const display = document.getElementById('resultsDisplay');
+
+            if (fixtures.length === 0) {
+                display.innerHTML = '<p style="text-align: center; color: var(--color-text-secondary); margin: var(--space-16) 0;">Generate fixtures first</p>';
+                return;
+            }
+
+            const pendingFixtures = fixtures.filter(f => !f.completed);
+
+            if (pendingFixtures.length === 0) {
+                display.innerHTML = '<div class="success-message">🎉 All matches completed! Check the league table for final standings.</div>';
+                return;
+            }
+
+            // Group pending fixtures by week
+            const pendingByWeek = {};
+            pendingFixtures.forEach(f => {
+                if (!pendingByWeek[f.week]) pendingByWeek[f.week] = [];
+                pendingByWeek[f.week].push(f);
+            });
+
+            const completedFixtures = fixtures.filter(f => f.completed);
+
+            display.innerHTML = `
+                <div class="mb-8">
+                    <h4>Pending Matches (${pendingFixtures.length})</h4>
+                    <p>Enter scores organized by week:</p>
+                </div>
+                
+                ${Object.keys(pendingByWeek).sort((a, b) => parseInt(a) - parseInt(b)).map(week => `
+                    <div class="week-section" style="margin-bottom: var(--space-24); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;">
+                        <div class="week-header" style="background: var(--color-bg-6); padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--color-border);" onclick="toggleResultWeek(${week})">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h5 style="margin: 0; color: var(--color-text);">Week ${week} - Pending Matches</h5>
+                                    <p style="margin: var(--space-4) 0 0 0; color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                                        ${pendingByWeek[week].length} match(es) remaining
+                                    </p>
+                                </div>
+                                <span id="result-week-toggle-${week}" style="font-size: var(--font-size-lg); color: var(--color-text-secondary); transition: transform var(--duration-fast) var(--ease-standard);">▼</span>
+                            </div>
+                        </div>
+                        <div id="result-week-content-${week}" style="padding: var(--space-16);">
+                            <div class="fixtures-grid">
+                                ${pendingByWeek[week].map(fixture => {
+                const player1 = players.find(p => p.id === fixture.player1);
+                const player2 = players.find(p => p.id === fixture.player2);
+
+                return `
+                                        <div class="fixture-card" id="result_card_${fixture.id}">
+                                            <div class="fixture-header">
+                                                <span><strong>${player1.name}</strong> <small style="color: var(--color-text-secondary);">(Home)</small></span>
+                                                <span class="vs-text">VS</span>
+                                                <span><strong>${player2.name}</strong> <small style="color: var(--color-text-secondary);">(Away)</small></span>
+                                            </div>
+                                            
+                                            <div class="score-inputs">
+                                                <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" 
+                                                       id="score1_${fixture.id}" placeholder="0">
+                                                <span class="vs-text">-</span>
+                                                <input type="number" inputmode="numeric" step="1" min="0" class="form-control score-input" 
+                                                       id="score2_${fixture.id}" placeholder="0">
+                                            </div>
+                                            
+                                            <button class="btn btn--primary btn--full-width" 
+                                                    onclick="submitResult(${fixture.id})">
+                                                Submit Result
+                                            </button>
+                                        </div>
+                                    `;
+            }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+                
+                ${completedFixtures.length > 0 ? `
+                    <div class="mt-8">
+                        <h4>Completed Matches by Week</h4>
+                        ${weeklyFixtures.filter(w => w.completedMatches > 0).map(weekData => `
+                            <div style="margin-bottom: var(--space-16);">
+                                <h5>Week ${weekData.week}:</h5>
+                                <div class="player-list">
+                                    ${weekData.fixtures.filter(f => f.completed).map(f => {
+                const p1 = players.find(p => p.id === f.player1);
+                const p2 = players.find(p => p.id === f.player2);
+                return `
+                                            <div class="player-item">
+                                                <span>${p1.name} (H) vs ${p2.name} (A): ${f.score1}-${f.score2}</span>
+                                                <button class="btn btn--sm btn--outline" onclick="gotoEditFixture(${f.id})">Edit</button>
+                                            </div>
+                                        `;
+            }).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function submitResult(fixtureId) {
+            const score1Input = document.getElementById(`score1_${fixtureId}`);
+            const score2Input = document.getElementById(`score2_${fixtureId}`);
+
+            const raw1 = score1Input.value.trim();
+            const raw2 = score2Input.value.trim();
+            const intPattern = /^\d+$/;
+            if (!intPattern.test(raw1) || !intPattern.test(raw2)) {
+                showMessage('result-error', 'Please enter valid scores (non-negative integers only)');
+                return;
+            }
+            const score1 = parseInt(raw1, 10);
+            const score2 = parseInt(raw2, 10);
+
+            const fixture = fixtures.find(f => f.id === fixtureId);
+            if (!fixture) return;
+
+            // Update fixture
+            fixture.score1 = score1;
+            fixture.score2 = score2;
+            fixture.completed = true;
+
+            // Recalculate standings from all completed fixtures
+            recalculateStandings();
+
+            // Reorganize weekly fixtures display
+            organizeFixturesIntoWeeks();
+
+            // Refresh displays
+            updateResultsDisplay();
+            updateFixturesDisplay();
+            updateLeagueTable();
+
+            const player1 = players.find(p => p.id === fixture.player1);
+            const player2 = players.find(p => p.id === fixture.player2);
+            showMessage('result-success', `Result recorded: ${player1.name} ${score1} - ${score2} ${player2.name}`);
+        }
+
+        function updatePlayerStats(player1Id, player2Id, score1, score2) {
+            const player1 = players.find(p => p.id === player1Id);
+            const player2 = players.find(p => p.id === player2Id);
+
+            // Update matches played
+            player1.mp++;
+            player2.mp++;
+
+            // Update goals
+            player1.gf += score1;
+            player1.ga += score2;
+            player2.gf += score2;
+            player2.ga += score1;
+
+            // Update goal difference
+            player1.gd = player1.gf - player1.ga;
+            player2.gd = player2.gf - player2.ga;
+
+            // Update win/draw/loss and points
+            if (score1 > score2) {
+                // Player 1 wins
+                player1.w++;
+                player1.pts += 3;
+                player2.l++;
+            } else if (score1 < score2) {
+                // Player 2 wins
+                player2.w++;
+                player2.pts += 3;
+                player1.l++;
+            } else {
+                // Draw
+                player1.d++;
+                player1.pts++;
+                player2.d++;
+                player2.pts++;
+            }
+        }
+
+        // League Table
+        function updateLeagueTable() {
+            // Sort players by points (desc), goal difference (desc), goals for (desc)
+            const sortedPlayers = [...players].sort((a, b) => {
+                if (b.pts !== a.pts) return b.pts - a.pts;
+                if (b.gd !== a.gd) return b.gd - a.gd;
+                return b.gf - a.gf;
+            });
+
+            const tbody = document.getElementById('leagueTableBody');
+            tbody.innerHTML = sortedPlayers.map((player, index) => `
+                <tr class="${index < 3 ? 'top-3' : ''}">
+                    <td class="player-name">${player.name}</td>
+                    <td class="number">${index + 1}</td>
+                    <td class="number">${player.mp}</td>
+                    <td class="number">${player.w}</td>
+                    <td class="number">${player.d}</td>
+                    <td class="number">${player.l}</td>
+                    <td class="number">${player.gf}</td>
+                    <td class="number">${player.ga}</td>
+                    <td class="number" style="color: ${player.gd >= 0 ? 'var(--color-success)' : 'var(--color-error)'};">${player.gd >= 0 ? '+' : ''}${player.gd}</td>
+                    <td class="number" style="font-weight: var(--font-weight-bold); color: var(--color-warning);">${player.pts}</td>
+                </tr>
+            `).join('');
+
+            // Update statistics
+            updateStatistics();
+        }
+
+        function updateStatistics() {
+            const totalPlayers = players.length;
+            const totalMatches = fixtures.filter(f => f.completed).length;
+            const totalGoals = players.reduce((sum, p) => sum + p.gf, 0);
+            const completionRate = fixtures.length > 0 ? Math.round((totalMatches / fixtures.length) * 100) : 0;
+
+            document.getElementById('totalPlayers').textContent = totalPlayers;
+            document.getElementById('totalMatches').textContent = totalMatches;
+            document.getElementById('totalGoals').textContent = totalGoals;
+            document.getElementById('completionRate').textContent = completionRate + '%';
+        }
+
+        // Utility Functions
+        function recalculateStandings() {
+            // Reset stats
+            players.forEach(p => {
+                p.mp = 0; p.w = 0; p.d = 0; p.l = 0; p.gf = 0; p.ga = 0; p.gd = 0; p.pts = 0;
+            });
+            // Re-apply all completed fixtures
+            fixtures.forEach(f => {
+                if (!f.completed) return;
+                const p1 = players.find(p => p.id === f.player1);
+                const p2 = players.find(p => p.id === f.player2);
+                if (!p1 || !p2) return;
+                p1.mp++; p2.mp++;
+                p1.gf += f.score1; p1.ga += f.score2;
+                p2.gf += f.score2; p2.ga += f.score1;
+                if (f.score1 > f.score2) { p1.w++; p1.pts += 3; p2.l++; }
+                else if (f.score1 < f.score2) { p2.w++; p2.pts += 3; p1.l++; }
+                else { p1.d++; p2.d++; p1.pts++; p2.pts++; }
+            });
+            // Compute GD
+            players.forEach(p => { p.gd = p.gf - p.ga; });
+        }
+
+        function startEditResult(fixtureId) {
+            const fixture = fixtures.find(f => f.id === fixtureId);
+            if (!fixture) return;
+            fixture.editing = true;
+            updateFixturesDisplay();
+        }
+        function cancelEditResult(fixtureId) {
+            const fixture = fixtures.find(f => f.id === fixtureId);
+            if (!fixture) return;
+            fixture.editing = false;
+            updateFixturesDisplay();
+        }
+        function saveEditResult(fixtureId) {
+            const fixture = fixtures.find(f => f.id === fixtureId);
+            if (!fixture) return;
+            const s1El = document.getElementById(`edit_score1_${fixtureId}`);
+            const s2El = document.getElementById(`edit_score2_${fixtureId}`);
+            const raw1 = s1El.value.trim();
+            const raw2 = s2El.value.trim();
+            const intPattern = /^\d+$/;
+            if (!intPattern.test(raw1) || !intPattern.test(raw2)) {
+                showMessage('result-error', 'Please enter valid scores (non-negative integers only)');
+                return;
+            }
+            const new1 = parseInt(raw1, 10);
+            const new2 = parseInt(raw2, 10);
+
+            // Update fixture scores
+            fixture.score1 = new1;
+            fixture.score2 = new2;
+            fixture.completed = true;
+            fixture.editing = false;
+
+            // Recalculate standings
+            recalculateStandings();
+
+            // Reorganize weekly fixtures display
+            organizeFixturesIntoWeeks();
+
+            updateFixturesDisplay();
+            updateLeagueTable();
+            updateResultsDisplay();
+            const p1 = players.find(p => p.id === fixture.player1);
+            const p2 = players.find(p => p.id === fixture.player2);
+            showMessage('result-success', `Result updated: ${p1.name} ${new1} - ${new2} ${p2.name}`);
+        }
+        function gotoEditFixture(fixtureId) {
+            startEditResult(fixtureId);
+            switchTab('fixtures');
+            setTimeout(() => {
+                const el = document.getElementById(`fixture_card_${fixtureId}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 50);
+        }
+        function startNewSeason() {
+            if (!confirm('Start a new season? This will clear all fixtures &amp; reset player stats, keeping players.')) return;
+            // Reset player stats
+            players.forEach(p => { p.mp = 0; p.w = 0; p.d = 0; p.l = 0; p.gf = 0; p.ga = 0; p.gd = 0; p.pts = 0; });
+            fixtures = [];
+            weeklyFixtures = [];
+            generateFixtures();
+            showMessage('fixture-success', 'New season started! Weekly fixtures regenerated.');
+        }
+        function exportCSV() {
+            // Prepare sorted data like the table
+            const sorted = [...players].sort((a, b) => {
+                if (b.pts !== a.pts) return b.pts - a.pts;
+                if (b.gd !== a.gd) return b.gd - a.gd;
+                return b.gf - a.gf;
+            });
+            const headers = ['Player', '#', 'MP', 'W', 'D', 'L', 'GF', 'GA', 'GD', 'Pts'];
+            const rows = sorted.map((p, idx) => [p.name, idx + 1, p.mp, p.w, p.d, p.l, p.gf, p.ga, p.gd, p.pts]);
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'league_table.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        function showMessage(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.remove('hidden');
+
+            // Hide other message types
+            const messageTypes = ['player-success', 'player-error', 'fixture-success', 'fixture-error', 'result-success', 'result-error'];
+            messageTypes.forEach(type => {
+                if (type !== elementId) {
+                    document.getElementById(type).classList.add('hidden');
+                }
+            });
+
+            // Auto-hide after 3 seconds
+            setTimeout(() => {
+                element.classList.add('hidden');
+            }, 3000);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to reset all data? This will remove all players, fixtures, and results.')) {
+                players = [];
+                fixtures = [];
+                nextId = 1;
+
+                updatePlayersDisplay();
+                updateFixturesDisplay();
+                updateResultsDisplay();
+                updateLeagueTable();
+
+                showMessage('fixture-success', 'All data has been reset successfully!');
+            }
+        }
+
+        // Week Collapsible Functionality
+        function toggleWeek(weekNumber) {
+            const content = document.getElementById(`week-content-${weekNumber}`);
+            const toggle = document.getElementById(`week-toggle-${weekNumber}`);
+
+            if (content && toggle) {
+                const isHidden = content.style.display === 'none';
+                content.style.display = isHidden ? 'block' : 'none';
+                toggle.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(-90deg)';
+            }
+        }
+
+        function toggleResultWeek(weekNumber) {
+            const content = document.getElementById(`result-week-content-${weekNumber}`);
+            const toggle = document.getElementById(`result-week-toggle-${weekNumber}`);
+
+            if (content && toggle) {
+                const isHidden = content.style.display === 'none';
+                content.style.display = isHidden ? 'block' : 'none';
+                toggle.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(-90deg)';
+            }
+        }
+
+        // Enhanced Player Statistics Display
+        function getPlayerWeeklyStats(playerId) {
+            const playerFixtures = fixtures.filter(f =>
+                (f.player1 === playerId || f.player2 === playerId) && f.completed
+            );
+
+            const weeklyStats = {};
+
+            playerFixtures.forEach(f => {
+                if (!weeklyStats[f.week]) {
+                    weeklyStats[f.week] = { matches: [], w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+                }
+
+                const isPlayer1 = f.player1 === playerId;
+                const playerScore = isPlayer1 ? f.score1 : f.score2;
+                const opponentScore = isPlayer1 ? f.score2 : f.score1;
+                const opponentId = isPlayer1 ? f.player2 : f.player1;
+                const opponent = players.find(p => p.id === opponentId);
+
+                let result;
+                if (playerScore > opponentScore) {
+                    result = 'W';
+                    weeklyStats[f.week].w++;
+                } else if (playerScore < opponentScore) {
+                    result = 'L';
+                    weeklyStats[f.week].l++;
+                } else {
+                    result = 'D';
+                    weeklyStats[f.week].d++;
+                }
+
+                weeklyStats[f.week].gf += playerScore;
+                weeklyStats[f.week].ga += opponentScore;
+                weeklyStats[f.week].matches.push({
+                    opponent: opponent.name,
+                    score: `${playerScore}-${opponentScore}`,
+                    result: result
+                });
+            });
+
+            return weeklyStats;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeTestData();
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                const target = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+                if (target === 'input' || target === 'textarea' || target === 'select') return;
+                if (e.key === 'g' || e.key === 'G') { generateFixtures(); }
+                if (e.key === 'n' || e.key === 'N') { const el = document.getElementById('playerName'); if (el) el.focus(); }
+                if (e.key === 'e' || e.key === 'E') { exportCSV(); }
+                if (e.key === 'r' || e.key === 'R') { startNewSeason(); }
+            });
+        });
+    </script>
+</body>
+
+</html>

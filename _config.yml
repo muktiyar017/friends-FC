@@ -1,0 +1,19 @@
+# GitHub Pages configuration
+title: "Family and Friends FC Games"
+description: "Double Round-Robin Football Tournament Manager"
+baseurl: ""
+url: ""
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - .gitignore
+  - .kiro/
+
+# Include files that start with underscores
+include:
+  - _config.yml
