@@ -1268,28 +1268,162 @@
         let nextId = 1;
         let weeklyFixtures = []; // Organized by weeks
 
-        // Initialize with test data
-        function initializeTestData() {
-            players = [
-                { id: 1, name: "David", mp: 6, w: 5, d: 0, l: 1, gf: 38, ga: 18, gd: 20, pts: 15 },
-                { id: 2, name: "Alex", mp: 6, w: 5, d: 0, l: 1, gf: 40, ga: 26, gd: 14, pts: 15 },
-                { id: 3, name: "Moses", mp: 6, w: 3, d: 2, l: 1, gf: 33, ga: 19, gd: 14, pts: 11 },
-                { id: 4, name: "Chukwudi", mp: 6, w: 3, d: 0, l: 3, gf: 20, ga: 21, gd: -1, pts: 9 },
-                { id: 5, name: "Goodluck", mp: 6, w: 2, d: 2, l: 2, gf: 32, ga: 18, gd: 14, pts: 8 },
-                { id: 6, name: "Godsgift", mp: 6, w: 2, d: 1, l: 3, gf: 24, ga: 34, gd: -10, pts: 7 },
-                { id: 7, name: "Harvesto", mp: 6, w: 1, d: 0, l: 5, gf: 20, ga: 42, gd: -22, pts: 3 },
-                { id: 8, name: "Enigma", mp: 6, w: 0, d: 1, l: 5, gf: 12, ga: 37, gd: -25, pts: 1 }
-            ];
-            nextId = 9;
+        const demoPlayers = [
+            'Moses',
+            'Godsgift',
+            'Goodluck',
+            'David',
+            'Alex',
+            'Harvesto',
+            'Enigma',
+            'Chukwudi'
+        ];
 
-            // Generate fixtures for existing players
-            generateFixturesForExistingPlayers();
+        const demoSchedule = [
+            {
+                week: 1,
+                matches: [
+                    { home: 'David', away: 'Alex', score: [4, 6] },
+                    { home: 'Alex', away: 'Enigma', score: [7, 1] },
+                    { home: 'Godsgift', away: 'Alex', score: [4, 12] },
+                    { home: 'David', away: 'Chukwudi', score: [6, 2] },
+                    { home: 'Harvesto', away: 'Chukwudi', score: [3, 4] },
+                    { home: 'Moses', away: 'Chukwudi', score: [6, 2] },
+                    { home: 'Goodluck', away: 'David', score: [0, 5] },
+                    { home: 'Godsgift', away: 'Enigma', score: [4, 2] },
+                    { home: 'Moses', away: 'Enigma', score: [2, 2] },
+                    { home: 'Godsgift', away: 'Goodluck', score: [5, 5] },
+                    { home: 'Goodluck', away: 'Harvesto', score: [8, 0] },
+                    { home: 'Moses', away: 'Harvesto', score: [10, 3] }
+                ]
+            },
+            {
+                week: 2,
+                matches: [
+                    { home: 'Alex', away: 'Chukwudi', score: [3, 2] },
+                    { home: 'Goodluck', away: 'Alex', score: [6, 8] },
+                    { home: 'Moses', away: 'Alex', score: [9, 4] },
+                    { home: 'Enigma', away: 'Chukwudi', score: [3, 9] },
+                    { home: 'Godsgift', away: 'Chukwudi', score: [0, 1] },
+                    { home: 'Godsgift', away: 'David', score: [2, 10] },
+                    { home: 'David', away: 'Harvesto', score: [9, 5] },
+                    { home: 'Moses', away: 'David', score: [3, 4] },
+                    { home: 'Goodluck', away: 'Enigma', score: [10, 2] },
+                    { home: 'Harvesto', away: 'Enigma', score: [5, 2] },
+                    { home: 'Godsgift', away: 'Harvesto', score: [9, 4] },
+                    { home: 'Moses', away: 'Goodluck', score: [3, 3] }
+                ]
+            },
+            {
+                week: 3,
+                matches: [
+                    { home: 'David', away: 'Alex', score: [3, 9] },
+                    { home: 'Godsgift', away: 'Alex', score: null },
+                    { home: 'Alex', away: 'Harvesto', score: null },
+                    { home: 'Goodluck', away: 'Chukwudi', score: null },
+                    { home: 'Harvesto', away: 'Chukwudi', score: null },
+                    { home: 'Moses', away: 'Chukwudi', score: [1, 6] },
+                    { home: 'David', away: 'Enigma', score: null },
+                    { home: 'Goodluck', away: 'David', score: null },
+                    { home: 'Godsgift', away: 'Enigma', score: null },
+                    { home: 'Moses', away: 'Enigma', score: null },
+                    { home: 'Moses', away: 'Godsgift', score: null },
+                    { home: 'Goodluck', away: 'Harvesto', score: null }
+                ]
+            },
+            {
+                week: 4,
+                matches: [
+                    { home: 'Alex', away: 'Enigma', score: null },
+                    { home: 'Goodluck', away: 'Alex', score: null },
+                    { home: 'Moses', away: 'Alex', score: null },
+                    { home: 'David', away: 'Chukwudi', score: null },
+                    { home: 'Enigma', away: 'Chukwudi', score: null },
+                    { home: 'Godsgift', away: 'Chukwudi', score: null },
+                    { home: 'David', away: 'Harvesto', score: null },
+                    { home: 'Moses', away: 'David', score: null },
+                    { home: 'Goodluck', away: 'Enigma', score: null },
+                    { home: 'Godsgift', away: 'Goodluck', score: null },
+                    { home: 'Godsgift', away: 'Harvesto', score: null },
+                    { home: 'Moses', away: 'Harvesto', score: null }
+                ]
+            },
+            {
+                week: 5,
+                matches: [
+                    { home: 'Alex', away: 'Chukwudi', score: null },
+                    { home: 'Alex', away: 'Harvesto', score: null },
+                    { home: 'Goodluck', away: 'Chukwudi', score: null },
+                    { home: 'David', away: 'Enigma', score: null },
+                    { home: 'Godsgift', away: 'David', score: null },
+                    { home: 'Harvesto', away: 'Enigma', score: null },
+                    { home: 'Moses', away: 'Godsgift', score: null },
+                    { home: 'Moses', away: 'Goodluck', score: null }
+                ]
+            }
+        ];
 
-            // Update displays
+        function applyDemoTournamentData({ showSuccessMessage = true } = {}) {
+            players = [];
+            fixtures = [];
+            weeklyFixtures = [];
+            nextId = 1;
+
+            const nameToId = {};
+
+            demoPlayers.forEach(name => {
+                const player = {
+                    id: nextId++,
+                    name,
+                    mp: 0, w: 0, d: 0, l: 0,
+                    gf: 0, ga: 0, gd: 0, pts: 0
+                };
+                players.push(player);
+                nameToId[name] = player.id;
+            });
+
+            let fixtureId = 1;
+
+            demoSchedule.forEach(({ week, matches }) => {
+                matches.forEach(({ home, away, score }) => {
+                    const player1 = nameToId[home];
+                    const player2 = nameToId[away];
+
+                    if (!player1 || !player2) {
+                        return;
+                    }
+
+                    const completed = Array.isArray(score);
+
+                    fixtures.push({
+                        id: fixtureId++,
+                        player1,
+                        player2,
+                        week,
+                        score1: completed ? score[0] : null,
+                        score2: completed ? score[1] : null,
+                        completed,
+                        editing: false,
+                        preassignedWeek: true
+                    });
+                });
+            });
+
+            recalculateStandings();
+            organizeFixturesIntoWeeks();
             updatePlayersDisplay();
-            updateLeagueTable();
             updateFixturesDisplay();
             updateResultsDisplay();
+            updateLeagueTable();
+
+            if (showSuccessMessage) {
+                showMessage('fixture-success', 'Demo tournament data loaded successfully! Tournament is in progress with partial results.');
+            }
+        }
+
+        // Initialize with test data
+        function initializeTestData() {
+            applyDemoTournamentData({ showSuccessMessage: false });
         }
 
         function generateFixturesForExistingPlayers() {
@@ -1308,7 +1442,9 @@
                             week: 1, // Default week assignment
                             score1: null,
                             score2: null,
-                            completed: false
+                            completed: false,
+                            editing: false,
+                            preassignedWeek: false
                         });
                     }
                 }
@@ -1445,7 +1581,9 @@
                             week: 1,
                             score1: null,
                             score2: null,
-                            completed: false
+                            completed: false,
+                            editing: false,
+                            preassignedWeek: false
                         });
                     }
                 }
@@ -1465,6 +1603,29 @@
 
         // Maximum Capacity Weekly Fixture Scheduling Algorithm for Double Round-Robin
         function organizeFixturesIntoWeeks() {
+            const manualSchedule = fixtures.length > 0 && fixtures.every(f => f.preassignedWeek);
+
+            if (manualSchedule) {
+                const weekMap = new Map();
+
+                fixtures.forEach(fixture => {
+                    if (!weekMap.has(fixture.week)) {
+                        weekMap.set(fixture.week, []);
+                    }
+                    weekMap.get(fixture.week).push(fixture);
+                });
+
+                weeklyFixtures = Array.from(weekMap.entries())
+                    .sort((a, b) => a[0] - b[0])
+                    .map(([week, fixturesForWeek]) => ({
+                        week,
+                        fixtures: fixturesForWeek,
+                        completed: fixturesForWeek.every(f => f.completed),
+                        totalMatches: fixturesForWeek.length,
+                        completedMatches: fixturesForWeek.filter(f => f.completed).length
+                    }));
+                return;
+            }
             const maxMatchesPerWeek = 3; // Keep the 3-match limit per player per week
             const playerCount = players.length;
 
@@ -2004,6 +2165,7 @@
                 players = [];
                 fixtures = [];
                 nextId = 1;
+                weeklyFixtures = [];
 
                 updatePlayersDisplay();
                 updateFixturesDisplay();
@@ -2020,96 +2182,8 @@
                 return;
             }
 
-            // Reset everything first
-            players = [];
-            fixtures = [];
-            nextId = 1;
+            applyDemoTournamentData({ showSuccessMessage: true });
 
-            // Add demo players
-            const demoPlayers = [
-                'Moses', 'Godsgift', 'Goodluck', 'David', 'Alex', 'Harvesto', 'Enigma', 'Chukwudi'
-            ];
-
-            demoPlayers.forEach(name => {
-                players.push({
-                    id: nextId++,
-                    name: name,
-                    mp: 0, w: 0, d: 0, l: 0,
-                    gf: 0, ga: 0, gd: 0, pts: 0
-                });
-            });
-
-            // Generate fixtures
-            generateFixturesForExistingPlayers();
-
-            // Pre-fill completed results based on your tournament data
-            const completedResults = [
-                // Week 1 results
-                { p1: 'Moses', p2: 'Chukwudi', s1: 6, s2: 2 },
-                { p1: 'Moses', p2: 'Enigma', s1: 2, s2: 2 },
-                { p1: 'Moses', p2: 'Harvesto', s1: 10, s2: 3 },
-                { p1: 'Godsgift', p2: 'Enigma', s1: 4, s2: 2 },
-                { p1: 'Godsgift', p2: 'Alex', s1: 4, s2: 12 },
-                { p1: 'Godsgift', p2: 'Goodluck', s1: 5, s2: 5 },
-                { p1: 'Goodluck', p2: 'Harvesto', s1: 8, s2: 0 },
-                { p1: 'Goodluck', p2: 'David', s1: 0, s2: 5 },
-                { p1: 'David', p2: 'Alex', s1: 4, s2: 6 },
-                { p1: 'David', p2: 'Chukwudi', s1: 6, s2: 2 },
-                { p1: 'Alex', p2: 'Enigma', s1: 7, s2: 1 },
-                { p1: 'Harvesto', p2: 'Chukwudi', s1: 3, s2: 4 },
-                
-                // Week 2 results
-                { p1: 'Moses', p2: 'Alex', s1: 9, s2: 4 },
-                { p1: 'Moses', p2: 'David', s1: 3, s2: 4 },
-                { p1: 'Moses', p2: 'Goodluck', s1: 3, s2: 3 },
-                { p1: 'Godsgift', p2: 'Chukwudi', s1: 0, s2: 1 },
-                { p1: 'Godsgift', p2: 'Harvesto', s1: 9, s2: 4 },
-                { p1: 'Godsgift', p2: 'David', s1: 2, s2: 10 },
-                { p1: 'Goodluck', p2: 'Enigma', s1: 10, s2: 2 },
-                { p1: 'Goodluck', p2: 'Alex', s1: 6, s2: 8 },
-                { p1: 'David', p2: 'Harvesto', s1: 9, s2: 5 },
-                { p1: 'Alex', p2: 'Chukwudi', s1: 3, s2: 2 },
-                { p1: 'Harvesto', p2: 'Enigma', s1: 5, s2: 2 },
-                { p1: 'Enigma', p2: 'Chukwudi', s1: 3, s2: 9 },
-                
-                // Week 3 partial results
-                { p1: 'Chukwudi', p2: 'Moses', s1: 6, s2: 1 }
-            ];
-
-            // Apply the completed results
-            completedResults.forEach(result => {
-                const p1 = players.find(p => p.name === result.p1);
-                const p2 = players.find(p => p.name === result.p2);
-                
-                if (p1 && p2) {
-                    const fixture = fixtures.find(f => 
-                        (f.player1 === p1.id && f.player2 === p2.id) ||
-                        (f.player1 === p2.id && f.player2 === p1.id)
-                    );
-                    
-                    if (fixture) {
-                        if (fixture.player1 === p1.id) {
-                            fixture.score1 = result.s1;
-                            fixture.score2 = result.s2;
-                        } else {
-                            fixture.score1 = result.s2;
-                            fixture.score2 = result.s1;
-                        }
-                        fixture.completed = true;
-                    }
-                }
-            });
-
-            // Recalculate all statistics
-            recalculateStandings();
-
-            // Update all displays
-            updatePlayersDisplay();
-            updateFixturesDisplay();
-            updateResultsDisplay();
-            updateLeagueTable();
-
-            showMessage('fixture-success', 'Demo tournament data loaded successfully! Tournament is in progress with partial results.');
         }
 
         // Week Collapsible Functionality
